@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Highlingo",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Select text on any page and translate it on this Mac with Apple Translation.",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png", "512": "icons/512.png" },
   "permissions": ["storage", "nativeMessaging"],
