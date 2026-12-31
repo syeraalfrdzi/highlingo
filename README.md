@@ -38,3 +38,7 @@ Loading `extension/` as a temporary extension does not work, because it has no a
 - One translation takes at most 4,000 characters. Apple Translation handled about 270 characters per second in a test.
 - The settings page (toolbar button) changes the languages and can switch to "button first" or "shortcut only".
 - Download more languages in System Settings > General > Language & Region > Translation Languages.
+
+## License
+
+[MIT](LICENSE)
