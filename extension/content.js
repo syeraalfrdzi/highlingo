@@ -39,7 +39,7 @@
   }
 
   function buildUi() {
-    const host = document.createElement("blok-translate");
+    const host = document.createElement("highlingo-panel");
     const root = host.attachShadow({ mode: "closed" });
     // Stylesheets added through the CSSOM are not blocked by the page's Content Security Policy.
     const sheet = new CSSStyleSheet();

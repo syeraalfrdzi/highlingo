@@ -13,15 +13,15 @@
   "files": [
     {
       "kind": "group",
-      "path": "Blok Translate",
+      "path": "Highlingo",
       "children": [
-        { "path": "AppDelegate.swift", "target-membership": [ "Blok Translate/compile-sources" ] },
-        { "path": "ViewController.swift", "target-membership": [ "Blok Translate/compile-sources" ] },
+        { "path": "AppDelegate.swift", "target-membership": [ "Highlingo/compile-sources" ] },
+        { "path": "ViewController.swift", "target-membership": [ "Highlingo/compile-sources" ] },
         {
           "kind": "variant-group",
           "name": "Main.storyboard",
           "target-membership": [
-            "Blok Translate/resources",
+            "Highlingo/resources",
           ],
           "children": [
             {
@@ -29,7 +29,7 @@
             },
           ],
         },
-        { "path": "Assets.xcassets", "target-membership": [ "Blok Translate/resources" ] },
+        { "path": "Assets.xcassets", "target-membership": [ "Highlingo/resources" ] },
         { "path": "Info.plist" },
         {
           "kind": "group",
@@ -39,7 +39,7 @@
               "kind": "variant-group",
               "name": "Main.html",
               "target-membership": [
-                "Blok Translate/resources",
+                "Highlingo/resources",
               ],
               "children": [
                 {
@@ -47,51 +47,51 @@
                 },
               ],
             },
-            { "path": "Icon.png", "target-membership": [ "Blok Translate/resources" ] },
-            { "path": "Style.css", "target-membership": [ "Blok Translate/resources" ] },
-            { "path": "Script.js", "target-membership": [ "Blok Translate/resources" ] },
+            { "path": "Icon.png", "target-membership": [ "Highlingo/resources" ] },
+            { "path": "Style.css", "target-membership": [ "Highlingo/resources" ] },
+            { "path": "Script.js", "target-membership": [ "Highlingo/resources" ] },
           ],
         },
       ],
     }, {
       "kind": "group",
-      "path": "Blok Translate Extension",
+      "path": "Highlingo Extension",
       "children": [
         {
           "kind": "group",
-          "path": "<PROJECT>/Blok Translate Extension",
+          "path": "<PROJECT>/Highlingo Extension",
           "name": "Resources",
           "children": [
-            { "path": "../../extension/background.js", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/options.js", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/icons", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/manifest.json", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/languages.js", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/options.html", "target-membership": [ "Blok Translate Extension/resources" ] },
-            { "path": "../../extension/content.js", "target-membership": [ "Blok Translate Extension/resources" ] },
+            { "path": "../../extension/background.js", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/options.js", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/icons", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/manifest.json", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/languages.js", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/options.html", "target-membership": [ "Highlingo Extension/resources" ] },
+            { "path": "../../extension/content.js", "target-membership": [ "Highlingo Extension/resources" ] },
           ],
         },
-        { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "Blok Translate Extension/compile-sources" ] },
-        { "path": "Translator.swift", "target-membership": [ "Blok Translate Extension/compile-sources" ] },
+        { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "Highlingo Extension/compile-sources" ] },
+        { "path": "Translator.swift", "target-membership": [ "Highlingo Extension/compile-sources" ] },
         { "path": "Info.plist" },
       ],
     }, {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Blok Translate.app", "id": "817CC4C830E6A3EC00265ECE", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/Blok Translate Extension.appex", "id": "817CC4E330E6A3ED00265ECE", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Blok Translate/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/Highlingo.app", "id": "817CC4C830E6A3EC00265ECE", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/Highlingo Extension.appex", "id": "817CC4E330E6A3ED00265ECE", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "Highlingo/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
-      "name": "Blok Translate",
+      "name": "Highlingo",
       "id": "817CC4C730E6A3EC00265ECE",
-      "product": "Products/Blok Translate.app",
+      "product": "Products/Highlingo.app",
       "product-type": "application",
       "dependencies": [
-        "Blok Translate Extension",
+        "Highlingo Extension",
       ],
       "build-phases": [
         "compile-sources",
@@ -114,8 +114,8 @@
         "ENABLE_OUTGOING_NETWORK_CONNECTIONS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Blok Translate/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Blok Translate",
+        "INFOPLIST_FILE": "Highlingo/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Highlingo",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "INFOPLIST_KEY_NSMainStoryboardFile": "Main",
         "INFOPLIST_KEY_NSPrincipalClass": "NSApplication",
@@ -124,14 +124,14 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "1.2.0",
+        "MARKETING_VERSION": "1.3.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
           "-framework",
           "WebKit",
         ],
-        "PRODUCT_BUNDLE_IDENTIFIER": "local.blok-translate",
+        "PRODUCT_BUNDLE_IDENTIFIER": "local.highlingo",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "REGISTER_APP_GROUPS": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
@@ -142,9 +142,9 @@
         "SWIFT_VERSION": "5.0",
       },
     }, {
-      "name": "Blok Translate Extension",
+      "name": "Highlingo Extension",
       "id": "817CC4E230E6A3ED00265ECE",
-      "product": "Products/Blok Translate Extension.appex",
+      "product": "Products/Highlingo Extension.appex",
       "product-type": "app-extension",
       "build-phases": [
         "compile-sources",
@@ -158,8 +158,8 @@
         "ENABLE_HARDENED_RUNTIME": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "Blok Translate Extension/Info.plist",
-        "INFOPLIST_KEY_CFBundleDisplayName": "Blok Translate Extension",
+        "INFOPLIST_FILE": "Highlingo Extension/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Highlingo Extension",
         "INFOPLIST_KEY_NSHumanReadableCopyright": "",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
@@ -167,12 +167,12 @@
           "@executable_path/../../../../Frameworks",
         ],
         "MACOSX_DEPLOYMENT_TARGET": "26.0",
-        "MARKETING_VERSION": "1.2.0",
+        "MARKETING_VERSION": "1.3.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
         ],
-        "PRODUCT_BUNDLE_IDENTIFIER": "local.blok-translate.Extension",
+        "PRODUCT_BUNDLE_IDENTIFIER": "local.highlingo.Extension",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SKIP_INSTALL": "YES",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",

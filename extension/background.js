@@ -23,7 +23,7 @@ api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type !== "translate") return false;
   translate(message).then(sendResponse, (error) => {
     console.error(error);
-    sendResponse({ error: "The Blok Translate app did not respond. Try again." });
+    sendResponse({ error: "The Highlingo app did not respond. Try again." });
   });
   return true;
 });

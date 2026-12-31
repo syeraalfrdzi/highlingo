@@ -1,6 +1,6 @@
 <img src="docs/icon.svg" width="112" alt="">
 
-# Blok Translate
+# Highlingo
 
 Select text on any web page in Safari and the translation appears next to it. The translation runs on your Mac with Apple Translation, so there is no account, API key or quota.
 
@@ -21,8 +21,8 @@ There is no ready-made download. You build the app yourself, one time, with the 
 ### 1. Download the code
 
 ```sh
-git clone https://github.com/syeraalfrdzi/safari-translate.git
-cd safari-translate
+git clone https://github.com/syeraalfrdzi/highlingo.git
+cd highlingo
 ```
 
 ### 2. Download the languages
@@ -42,12 +42,12 @@ cd safari-translate
 1. Open the project:
 
    ```sh
-   open "app/Blok Translate.xcodeproj"
+   open "app/Highlingo.xcodeproj"
    ```
 
-2. Click the blue **Blok Translate** project at the top of the left sidebar, then open the **Signing & Capabilities** tab.
-3. Under Targets, select **Blok Translate** and choose your **Team**.
-4. Select **Blok Translate Extension** and choose the same **Team**.
+2. Click the blue **Highlingo** project at the top of the left sidebar, then open the **Signing & Capabilities** tab.
+3. Under Targets, select **Highlingo** and choose your **Team**.
+4. Select **Highlingo Extension** and choose the same **Team**.
 5. Press **Run** (▶). A small window of the app opens when the build is done.
 
 If macOS asks for your password for `codesign`, enter it and click **Always Allow**.
@@ -55,7 +55,7 @@ If macOS asks for your password for `codesign`, enter it and click **Always Allo
 ### 5. Turn on the extension in Safari
 
 1. Quit Safari with Cmd+Q and open it again.
-2. Open Safari > Settings > **Extensions** and tick **Blok Translate**.
+2. Open Safari > Settings > **Extensions** and tick **Highlingo**.
 3. On the same page, allow it on the websites you want, or on every website.
 4. Reload the pages that were already open.
 
@@ -79,7 +79,7 @@ One translation takes at most 4,000 characters. Long text takes a while: about 2
 
 ## Troubleshooting
 
-**Blok Translate is not in Safari's list of extensions.** Open the app once, then quit and reopen Safari. If you built it without a Team, see [Build without an Apple Account](#build-without-an-apple-account).
+**Highlingo is not in Safari's list of extensions.** Open the app once, then quit and reopen Safari. If you built it without a Team, see [Build without an Apple Account](#build-without-an-apple-account).
 
 **Nothing happens when I select text.** Reload the page and check that the extension is allowed on that website. It does not work in text that a site draws as an image or canvas, such as Google Docs.
 
@@ -87,7 +87,7 @@ One translation takes at most 4,000 characters. Long text takes a while: about 2
 
 **"The language of this text was not recognized".** Select a longer piece of text.
 
-**Xcode says the bundle identifier is not available.** Change it in Signing & Capabilities for both targets, for example to `com.example.blok-translate` and `com.example.blok-translate.Extension`. The second must be the first plus `.Extension`. Also change `extensionBundleIdentifier` in `app/Blok Translate/ViewController.swift`.
+**Xcode says the bundle identifier is not available.** Change it in Signing & Capabilities for both targets, for example to `com.example.highlingo` and `com.example.highlingo.Extension`. The second must be the first plus `.Extension`. Also change `extensionBundleIdentifier` in `app/Highlingo/ViewController.swift`.
 
 **The extension disappeared.** Safari runs it from the built app, so it is gone when the build folder is deleted. Press **Run** in Xcode again. Do the same when your certificate has expired.
 
@@ -96,10 +96,10 @@ One translation takes at most 4,000 characters. Long text takes a while: about 2
 This does not change the project file. Replace `YOUR_TEAM_ID` with the 10-character "Organizational Unit" of your Apple Development certificate, which Keychain Access shows.
 
 ```sh
-xcodebuild -project "app/Blok Translate.xcodeproj" -scheme "Blok Translate" \
+xcodebuild -project "app/Highlingo.xcodeproj" -scheme "Highlingo" \
   -configuration Release -derivedDataPath build -allowProvisioningUpdates \
   DEVELOPMENT_TEAM=YOUR_TEAM_ID build
-open "build/Build/Products/Release/Blok Translate.app"
+open "build/Build/Products/Release/Highlingo.app"
 ```
 
 Then continue with [step 5](#5-turn-on-the-extension-in-safari).
@@ -109,9 +109,9 @@ Then continue with [step 5](#5-turn-on-the-extension-in-safari).
 1. Build and open the app:
 
    ```sh
-   xcodebuild -project "app/Blok Translate.xcodeproj" -scheme "Blok Translate" \
+   xcodebuild -project "app/Highlingo.xcodeproj" -scheme "Highlingo" \
      -configuration Release -derivedDataPath build CODE_SIGN_IDENTITY=- build
-   open "build/Build/Products/Release/Blok Translate.app"
+   open "build/Build/Products/Release/Highlingo.app"
    ```
 
 2. In Safari > Settings > Advanced, tick **Show features for web developers**.
@@ -121,7 +121,7 @@ Then continue with [step 5](#5-turn-on-the-extension-in-safari).
 ## Development
 
 - `extension/`: the web extension (content script, background script, settings page).
-- `app/`: the Xcode project. Safari needs an app around the extension, and only native code can call Apple Translation. That part is in `app/Blok Translate Extension/Translator.swift`.
+- `app/`: the Xcode project. Safari needs an app around the extension, and only native code can call Apple Translation. That part is in `app/Highlingo Extension/Translator.swift`.
 
 After a change, press **Run** and reload the web page. Loading `extension/` as a temporary extension does not work, because it has no app to translate with.
 
