@@ -2,7 +2,7 @@ import Foundation
 import SafariServices
 import os.log
 
-/// Menerima pesan dari `background.js` dan menjawab dengan hasil terjemahan.
+/// Receives messages from `background.js` and replies with the translation.
 class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
     func beginRequest(with context: NSExtensionContext) {
         let request = context.inputItems.first as? NSExtensionItem
@@ -30,7 +30,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         } catch let error as TranslatorError {
             return ["error": error.localizedDescription]
         } catch {
-            // Isi teks sengaja tidak ditulis ke log.
+            // The text itself is deliberately kept out of the log.
             os_log(.error, "Translation failed: %{public}@", String(describing: error))
             return ["error": "Apple Translation gagal menerjemahkan teks ini. Coba lagi."]
         }

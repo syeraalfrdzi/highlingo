@@ -1,5 +1,5 @@
-// Kode bahasa Apple Translation. Dipakai oleh content script dan halaman pengaturan.
-globalThis.BLOK_LANGUAGES = [
+// Apple Translation language codes, used by the content script and the settings page.
+globalThis.TRANSLATE_LANGUAGES = [
   ["id", "Indonesia"],
   ["en", "Inggris"],
   ["ar", "Arab"],

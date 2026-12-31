@@ -41,7 +41,7 @@
   function buildUi() {
     const host = document.createElement("blok-translate");
     const root = host.attachShadow({ mode: "closed" });
-    // Stylesheet lewat CSSOM tidak terkena Content Security Policy halaman.
+    // Stylesheets added through the CSSOM are not blocked by the page's Content Security Policy.
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(CSS);
     root.adoptedStyleSheets = [sheet];
@@ -49,7 +49,7 @@
     const icon = element("button", { className: "icon", type: "button", textContent: "ID", title: "Terjemahkan", hidden: true });
     icon.setAttribute("aria-label", "Terjemahkan teks yang diblok");
     const source = element("span", { className: "source" });
-    const target = element("select", {}, ...BLOK_LANGUAGES.map(([value, textContent]) => element("option", { value, textContent })));
+    const target = element("select", {}, ...TRANSLATE_LANGUAGES.map(([value, textContent]) => element("option", { value, textContent })));
     target.setAttribute("aria-label", "Bahasa tujuan");
     const close = element("button", { className: "action", type: "button", textContent: "✕" });
     close.setAttribute("aria-label", "Tutup");
@@ -68,9 +68,9 @@
     panel.setAttribute("aria-label", "Hasil terjemahan");
     root.append(icon, panel);
 
-    // Klik di ikon tidak boleh menghapus blok teks di halaman.
+    // Clicking the icon must not clear the selection on the page.
     icon.addEventListener("mousedown", (event) => event.preventDefault());
-    // isTrusted: skrip halaman tidak bisa memicu terjemahan.
+    // isTrusted: scripts on the page cannot trigger a translation.
     const onClick = (node, action) => node.addEventListener("click", (event) => event.isTrusted && action());
     onClick(icon, () => runTranslation());
     onClick(close, hide);
@@ -210,7 +210,7 @@
       current.removeAllRanges();
       current.addRange(range);
     }
-    // execCommand menjaga undo (Cmd+Z) dan memberi tahu framework seperti React.
+    // execCommand keeps undo (Cmd+Z) working and notifies frameworks such as React.
     if (!document.execCommand("insertText", false, text) && field) {
       field.setRangeText(text, start, end, "end");
       field.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
@@ -231,7 +231,7 @@
   document.addEventListener("mouseup", (event) => {
     if (!event.isTrusted || event.button !== 0 || isOwnEvent(event)) return;
     const pointer = { x: event.clientX, y: event.clientY };
-    // Jeda ini mencegah klik ganda dan klik tiga kali mengirim dua terjemahan.
+    // This delay keeps double and triple clicks from sending two translations.
     clearTimeout(selectTimer);
     selectTimer = setTimeout(() => handleSelection(pointer), SELECT_DELAY);
   }, true);
@@ -241,10 +241,10 @@
     const { onSelect } = await api.storage.local.get({ onSelect: "auto" });
     if (id !== requestId || onSelect === "off") return;
     const found = readSelection(pointer);
-    // Klik biasa yang tidak mengubah blok teks tidak boleh memicu terjemahan lagi.
+    // A plain click that leaves the selection unchanged must not translate again.
     if (!found || found.raw === textBeforeClick || !/\p{L}/u.test(found.raw)) return;
     selection = found;
-    // Di kolom ketik, teks sering diblok hanya untuk diedit. Teks panjang butuh beberapa detik.
+    // Text in editable fields is often selected just to edit it. Long text takes several seconds.
     const translateNow = onSelect === "auto" && !found.editable && found.raw.length <= AUTO_MAX_CHARS;
     if (translateNow) runTranslation();
     else show("icon");

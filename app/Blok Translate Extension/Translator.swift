@@ -30,8 +30,8 @@ enum TranslatorError: LocalizedError {
 }
 
 enum Translator {
-    /// Menerjemahkan `text` ke `target`. Teks yang sudah berbahasa `target`
-    /// diterjemahkan ke `second`, kalau `second` diisi.
+    /// Translates `text` to `target`. Text that is already in `target`
+    /// is translated to `second` instead, when `second` is given.
     static func translate(_ text: String, target: String, second: String?, pageLanguage: String?) async throws -> TranslationResult {
         let availability = LanguageAvailability()
         let supported = Set(await availability.supportedLanguages.compactMap { $0.languageCode?.identifier })
@@ -67,7 +67,7 @@ enum Translator {
 
     static func detectLanguage(of text: String, supported: Set<String>, pageLanguage: String?) -> String? {
         let recognizer = NLLanguageRecognizer()
-        // Petunjuk ini penting untuk teks pendek, misalnya satu kata.
+        // These hints matter for short text, such as a single word.
         var hints: [NLLanguage: Double] = [.english: 0.4, .indonesian: 0.3]
         if let page = pageLanguage.map(baseCode), supported.contains(page) {
             hints[NLLanguage(page), default: 0] += 0.5
