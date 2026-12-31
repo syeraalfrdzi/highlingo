@@ -13,8 +13,9 @@
     [hidden] { display: none !important; }
     .icon, .panel { position: fixed; background: light-dark(#fff, #26272b); color: light-dark(#1b1c1f, #f1f1f3);
       border: 1px solid light-dark(#d9dbe0, #44464d); box-shadow: 0 6px 24px rgb(0 0 0 / .2); }
-    .icon { width: 30px; height: 30px; padding: 0; border-radius: 8px; cursor: pointer;
-      font-size: 14px; font-weight: 700; color: light-dark(#0b5cad, #7ab8ff); }
+    .icon { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: none; cursor: pointer; }
+    .icon svg { display: block; width: 100%; height: 100%; }
+    .icon:hover { filter: brightness(1.12); }
     .panel { width: min(360px, calc(100vw - 16px)); border-radius: 12px; padding: 12px; font-size: 14px; }
     .row { display: flex; align-items: center; gap: 8px; }
     .source { flex: 1; font-size: 12px; opacity: .7; }
@@ -38,6 +39,25 @@
     return node;
   }
 
+  // Drawn as elements because the page's Content Security Policy can block image files.
+  function buildLogo() {
+    const shape = (name, attributes) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    };
+    const bar = (x, y, width, height, rx, fill) => shape("rect", { x, y, width, height, rx, fill });
+    const logo = shape("svg", { viewBox: "0 0 824 824", "aria-hidden": "true" });
+    logo.append(
+      bar(0, 0, 824, 824, 186, "#106f74"),
+      bar(96, 150, 560, 200, 50, "#ffc940"),
+      bar(170, 205, 412, 90, 45, "#4a3500"),
+      bar(210, 414, 518, 266, 66, "#fff"),
+      bar(290, 497, 358, 100, 50, "#0d5f6b"),
+    );
+    return logo;
+  }
+
   function buildUi() {
     const host = document.createElement("highlingo-panel");
     const root = host.attachShadow({ mode: "closed" });
@@ -46,7 +66,8 @@
     sheet.replaceSync(CSS);
     root.adoptedStyleSheets = [sheet];
 
-    const icon = element("button", { className: "icon", type: "button", textContent: "ID", title: "Translate", hidden: true });
+    const icon = element("button", { className: "icon", type: "button", title: "Translate", hidden: true });
+    icon.append(buildLogo());
     icon.setAttribute("aria-label", "Translate the selected text");
     const source = element("span", { className: "source" });
     const target = element("select", {}, ...TRANSLATE_LANGUAGES.map(([value, textContent]) => element("option", { value, textContent })));

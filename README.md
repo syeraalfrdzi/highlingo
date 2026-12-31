@@ -68,7 +68,7 @@ Select an English sentence on a web page. The Indonesian translation appears nex
 | What you want | What to do |
 |---|---|
 | Translate text | Select it with the mouse |
-| Translate text in an editable field, or more than 1,000 characters | Select it, then click the **ID** button |
+| Translate text in an editable field, or more than 1,000 characters | Select it, then click the Highlingo icon that appears |
 | Translate with the keyboard | Select the text and press Option+Shift+T |
 | Copy the translation | Click **Copy** |
 | Replace the text in an editable field | Click **Replace text** |
