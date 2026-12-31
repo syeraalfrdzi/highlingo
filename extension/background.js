@@ -6,7 +6,7 @@ const DEFAULTS = { target: "id", second: "en" };
 
 async function translate({ text, target, pageLanguage }) {
   if (text.length > MAX_CHARS) {
-    return { error: `Teks terlalu panjang (maksimal ${MAX_CHARS.toLocaleString("id-ID")} karakter).` };
+    return { error: `The text is too long (at most ${MAX_CHARS.toLocaleString("en-US")} characters).` };
   }
   const settings = await api.storage.local.get(DEFAULTS);
   // Safari ignores the application name and always calls the containing app.
@@ -23,7 +23,7 @@ api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message?.type !== "translate") return false;
   translate(message).then(sendResponse, (error) => {
     console.error(error);
-    sendResponse({ error: "Aplikasi Blok Translate tidak menjawab. Coba lagi." });
+    sendResponse({ error: "The Blok Translate app did not respond. Try again." });
   });
   return true;
 });

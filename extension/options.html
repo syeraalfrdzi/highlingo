@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Pengaturan Blok Translate</title>
+<title>Blok Translate Settings</title>
 <style>
   :root { color-scheme: light dark; font: 15px/1.5 -apple-system, system-ui, sans-serif; }
   body { max-width: 480px; margin: 48px auto; padding: 0 20px; }
@@ -16,19 +16,19 @@
 <body>
 <h1>Blok Translate</h1>
 <form id="form">
-  <label for="target">Terjemahkan ke</label>
+  <label for="target">Translate to</label>
   <select id="target"></select>
-  <label for="second">Kalau teksnya sudah berbahasa itu, terjemahkan ke</label>
+  <label for="second">If the text is already in that language, translate to</label>
   <select id="second"></select>
-  <label for="onSelect">Saat teks diblok</label>
+  <label for="onSelect">When text is selected</label>
   <select id="onSelect">
-    <option value="auto">Langsung terjemahkan</option>
-    <option value="icon">Tampilkan ikon dulu</option>
-    <option value="off">Tidak ada, pakai shortcut saja</option>
+    <option value="auto">Translate right away</option>
+    <option value="icon">Show the button first</option>
+    <option value="off">Do nothing, use the shortcut only</option>
   </select>
-  <small>Di kolom yang bisa diketik dan untuk teks di atas 1.000 karakter selalu tampil ikon dulu, kecuali dimatikan.</small>
+  <small>Editable fields and text over 1,000 characters always show the button first, unless this is off.</small>
 </form>
-<p><small>Terjemahan diproses di Mac ini. Unduh bahasa lain di System Settings &gt; General &gt; Language &amp; Region &gt; Translation Languages.</small></p>
+<p><small>Translations are made on this Mac. Download more languages in System Settings &gt; General &gt; Language &amp; Region &gt; Translation Languages.</small></p>
 <p id="status" role="status"></p>
 <script src="languages.js"></script>
 <script src="options.js"></script>

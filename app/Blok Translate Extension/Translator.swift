@@ -16,16 +16,16 @@ enum TranslatorError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unknownLanguage:
-            "Bahasa teks ini tidak dikenali. Coba blok teks yang lebih panjang."
+            "The language of this text was not recognized. Try selecting a longer piece of text."
         case let .unsupported(source, target):
-            "Apple Translation tidak mendukung \(Self.name(source)) ke \(Self.name(target))."
+            "Apple Translation does not support \(Self.name(source)) to \(Self.name(target))."
         case let .notInstalled(source, target):
-            "Bahasa untuk \(Self.name(source)) ke \(Self.name(target)) belum diunduh. Buka System Settings > General > Language & Region > Translation Languages."
+            "The languages for \(Self.name(source)) to \(Self.name(target)) are not downloaded yet. Open System Settings > General > Language & Region > Translation Languages."
         }
     }
 
     private static func name(_ code: String) -> String {
-        Locale(identifier: "id").localizedString(forIdentifier: code) ?? code
+        Locale(identifier: "en").localizedString(forIdentifier: code) ?? code
     }
 }
 

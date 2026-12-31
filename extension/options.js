@@ -12,5 +12,5 @@ api.storage.local.get(DEFAULTS).then((settings) => {
 
 $("form").addEventListener("change", async (event) => {
   await api.storage.local.set({ [event.target.id]: event.target.value });
-  $("status").textContent = "Tersimpan.";
+  $("status").textContent = "Saved.";
 });

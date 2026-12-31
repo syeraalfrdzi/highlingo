@@ -17,7 +17,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 
     private static func reply(to message: [String: Any]) async -> [String: Any] {
         guard let text = message["text"] as? String, let target = message["target"] as? String else {
-            return ["error": "Permintaan terjemahan tidak lengkap."]
+            return ["error": "The translation request is incomplete."]
         }
         do {
             let result = try await Translator.translate(
@@ -32,7 +32,7 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         } catch {
             // The text itself is deliberately kept out of the log.
             os_log(.error, "Translation failed: %{public}@", String(describing: error))
-            return ["error": "Apple Translation gagal menerjemahkan teks ini. Coba lagi."]
+            return ["error": "Apple Translation could not translate this text. Try again."]
         }
     }
 }

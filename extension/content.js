@@ -46,17 +46,17 @@
     sheet.replaceSync(CSS);
     root.adoptedStyleSheets = [sheet];
 
-    const icon = element("button", { className: "icon", type: "button", textContent: "ID", title: "Terjemahkan", hidden: true });
-    icon.setAttribute("aria-label", "Terjemahkan teks yang diblok");
+    const icon = element("button", { className: "icon", type: "button", textContent: "ID", title: "Translate", hidden: true });
+    icon.setAttribute("aria-label", "Translate the selected text");
     const source = element("span", { className: "source" });
     const target = element("select", {}, ...TRANSLATE_LANGUAGES.map(([value, textContent]) => element("option", { value, textContent })));
-    target.setAttribute("aria-label", "Bahasa tujuan");
+    target.setAttribute("aria-label", "Target language");
     const close = element("button", { className: "action", type: "button", textContent: "✕" });
-    close.setAttribute("aria-label", "Tutup");
+    close.setAttribute("aria-label", "Close");
     const result = element("div", { className: "result" });
     result.setAttribute("aria-live", "polite");
-    const copy = element("button", { className: "action", type: "button", textContent: "Salin" });
-    const replace = element("button", { className: "action", type: "button", textContent: "Ganti teks" });
+    const copy = element("button", { className: "action", type: "button", textContent: "Copy" });
+    const replace = element("button", { className: "action", type: "button", textContent: "Replace text" });
     const panel = element(
       "div",
       { className: "panel", hidden: true },
@@ -65,7 +65,7 @@
       element("div", { className: "row" }, copy, replace),
     );
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Hasil terjemahan");
+    panel.setAttribute("aria-label", "Translation");
     root.append(icon, panel);
 
     // Clicking the icon must not clear the selection on the page.
@@ -136,13 +136,13 @@
     try {
       return await api.runtime.sendMessage(message);
     } catch {
-      return { error: "Extension baru diperbarui. Muat ulang halaman ini, lalu coba lagi." };
+      return { error: "The extension was updated. Reload this page and try again." };
     }
   }
 
   function languageName(code) {
     try {
-      return new Intl.DisplayNames(["id"], { type: "language" }).of(code);
+      return new Intl.DisplayNames(["en"], { type: "language" }).of(code);
     } catch {
       return code;
     }
@@ -153,14 +153,14 @@
     show("panel");
     ui.source.textContent = "";
     ui.result.className = "result";
-    ui.result.textContent = "Menerjemahkan…";
+    ui.result.textContent = "Translating…";
     ui.copy.hidden = ui.replace.hidden = true;
-    ui.copy.textContent = "Salin";
+    ui.copy.textContent = "Copy";
     ui.target.disabled = true;
     place(ui.panel);
 
     const response = (await send({ type: "translate", text: selection.raw.trim(), target, pageLanguage: document.documentElement.lang || undefined })) ?? {
-      error: "Extension tidak menjawab. Coba lagi.",
+      error: "The extension did not respond. Try again.",
     };
     if (id !== requestId) return;
 
@@ -169,7 +169,7 @@
       ui.result.classList.add("error");
       ui.result.textContent = response.error;
     } else {
-      ui.source.textContent = `Dari ${languageName(response.source)}`;
+      ui.source.textContent = `From ${languageName(response.source)}`;
       ui.target.value = response.target;
       ui.result.textContent = response.text;
       ui.copy.hidden = false;
@@ -181,9 +181,9 @@
   async function copyResult() {
     try {
       await navigator.clipboard.writeText(ui.result.textContent);
-      ui.copy.textContent = "Tersalin";
+      ui.copy.textContent = "Copied";
     } catch {
-      ui.copy.textContent = "Gagal menyalin";
+      ui.copy.textContent = "Copy failed";
     }
   }
 
@@ -196,8 +196,8 @@
       ? field.isConnected && field.value.slice(start, end) === raw
       : parent.isConnected && range.toString() === rangeText;
     if (!unchanged) {
-      ui.replace.textContent = "Teks sudah berubah";
-      setTimeout(() => (ui.replace.textContent = "Ganti teks"), 1500);
+      ui.replace.textContent = "Text has changed";
+      setTimeout(() => (ui.replace.textContent = "Replace text"), 1500);
       return;
     }
 

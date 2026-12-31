@@ -4,7 +4,7 @@ Select text on any web page in Safari and the translation appears next to it. Th
 
 ![Two selected English paragraphs with their Indonesian translation in a panel](docs/screenshot.png)
 
-The default target language is Indonesian. Text that is already Indonesian is translated to English. You can change both languages. The interface of the extension is in Indonesian.
+The default target language is Indonesian. Text that is already Indonesian is translated to English. You can change both languages.
 
 ## Requirements
 
@@ -68,8 +68,8 @@ Select an English sentence on a web page. The Indonesian translation appears nex
 | Translate text | Select it with the mouse |
 | Translate text in an editable field, or more than 1,000 characters | Select it, then click the **ID** button |
 | Translate with the keyboard | Select the text and press Option+Shift+T |
-| Copy the translation | Click **Salin** |
-| Replace the text in an editable field | Click **Ganti teks** |
+| Copy the translation | Click **Copy** |
+| Replace the text in an editable field | Click **Replace text** |
 | Close the panel | Press Esc or click outside it |
 | Change the languages, or turn off automatic translation | Click the extension's button in the toolbar |
 
@@ -81,9 +81,9 @@ One translation takes at most 4,000 characters. Long text takes a while: about 2
 
 **Nothing happens when I select text.** Reload the page and check that the extension is allowed on that website. It does not work in text that a site draws as an image or canvas, such as Google Docs.
 
-**"Bahasa untuk … belum diunduh".** The language is not on your Mac yet. Do [step 2](#2-download-the-languages) for that language.
+**"The languages for … are not downloaded yet".** A language is not on your Mac yet. Do [step 2](#2-download-the-languages) for that language.
 
-**"Bahasa teks ini tidak dikenali".** The language could not be detected. Select a longer piece of text.
+**"The language of this text was not recognized".** Select a longer piece of text.
 
 **Xcode says the bundle identifier is not available.** Change it in Signing & Capabilities for both targets, for example to `com.example.blok-translate` and `com.example.blok-translate.Extension`. The second must be the first plus `.Extension`. Also change `extensionBundleIdentifier` in `app/Blok Translate/ViewController.swift`.
 
