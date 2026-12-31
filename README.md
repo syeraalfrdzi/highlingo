@@ -1,3 +1,5 @@
+<img src="docs/icon.svg" width="112" alt="">
+
 # Blok Translate
 
 Select text on any web page in Safari and the translation appears next to it. The translation runs on your Mac with Apple Translation, so there is no account, API key or quota.

@@ -124,7 +124,7 @@
           "$(inherited)",
           "@executable_path/../Frameworks",
         ],
-        "MARKETING_VERSION": "1.1.0",
+        "MARKETING_VERSION": "1.2.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
@@ -167,7 +167,7 @@
           "@executable_path/../../../../Frameworks",
         ],
         "MACOSX_DEPLOYMENT_TARGET": "26.0",
-        "MARKETING_VERSION": "1.1.0",
+        "MARKETING_VERSION": "1.2.0",
         "OTHER_LDFLAGS": [
           "-framework",
           "SafariServices",
