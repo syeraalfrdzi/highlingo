@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Blok Translate",
+  "version": "1.0.0",
+  "description": "Blok teks di halaman mana pun, lalu terjemahkan di Mac ini dengan Apple Translation.",
+  "icons": { "48": "icons/48.png", "128": "icons/128.png", "512": "icons/512.png" },
+  "permissions": ["storage", "nativeMessaging"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["languages.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": { "default_title": "Pengaturan Blok Translate" },
+  "options_ui": { "page": "options.html" },
+  "commands": {
+    "translate-selection": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Terjemahkan teks yang diblok"
+    }
+  }
+}

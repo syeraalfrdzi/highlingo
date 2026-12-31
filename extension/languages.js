@@ -1,0 +1,21 @@
+// Kode bahasa Apple Translation. Dipakai oleh content script dan halaman pengaturan.
+globalThis.BLOK_LANGUAGES = [
+  ["id", "Indonesia"],
+  ["en", "Inggris"],
+  ["ar", "Arab"],
+  ["zh-Hans", "Tionghoa (Sederhana)"],
+  ["zh-Hant", "Tionghoa (Tradisional)"],
+  ["nl", "Belanda"],
+  ["fr", "Prancis"],
+  ["de", "Jerman"],
+  ["it", "Italia"],
+  ["ja", "Jepang"],
+  ["ko", "Korea"],
+  ["ms", "Melayu"],
+  ["pt", "Portugis"],
+  ["ru", "Rusia"],
+  ["es", "Spanyol"],
+  ["th", "Thai"],
+  ["tr", "Turki"],
+  ["vi", "Vietnam"],
+];

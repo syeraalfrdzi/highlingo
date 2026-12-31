@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Pengaturan Blok Translate</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.5 -apple-system, system-ui, sans-serif; }
+  body { max-width: 480px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 22px; }
+  label { display: block; margin: 18px 0 4px; font-weight: 600; }
+  select { width: 100%; box-sizing: border-box; padding: 8px; font: inherit; }
+  small { opacity: .75; }
+</style>
+</head>
+<body>
+<h1>Blok Translate</h1>
+<form id="form">
+  <label for="target">Terjemahkan ke</label>
+  <select id="target"></select>
+  <label for="second">Kalau teksnya sudah berbahasa itu, terjemahkan ke</label>
+  <select id="second"></select>
+  <label for="onSelect">Saat teks diblok</label>
+  <select id="onSelect">
+    <option value="auto">Langsung terjemahkan</option>
+    <option value="icon">Tampilkan ikon dulu</option>
+    <option value="off">Tidak ada, pakai shortcut saja</option>
+  </select>
+  <small>Di kolom yang bisa diketik dan untuk teks di atas 1.000 karakter selalu tampil ikon dulu, kecuali dimatikan.</small>
+</form>
+<p><small>Terjemahan diproses di Mac ini. Unduh bahasa lain di System Settings &gt; General &gt; Language &amp; Region &gt; Translation Languages.</small></p>
+<p id="status" role="status"></p>
+<script src="languages.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
